@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- Título de la página -->
+    <title>Semáforo Inteligente - Matemáticas Discretas</title>
+    <!-- Estilos -->
+    <link rel="stylesheet" href="src/style.css" />
+  </head>
+  <body>
+    <div class="container">
+      <!-- Encabezado principal -->
+      <h1>Simulador de Semáforo Inteligente</h1>
+      <!-- Descripción breve -->
+      <p class="descripcion">
+        Aplicación de <strong>lógica proposicional</strong>,
+        <strong>álgebra booleana</strong>,
+        <strong>combinatoria y relaciones</strong>
+        para determinar el estado del semáforo basado en sensores de tráfico.
+      </p>
+
+      <!-- Sección principal con variables y semáforo -->
+      <div class="grid">
+        <!-- Variables de Entrada -->
+        <div class="card">
+          <h2>Variables de Entrada</h2>
+          <div class="checkbox-group">
+            <label class="checkbox-label">
+              <input type="checkbox" id="vehiculos" />
+              <span>Vehículos</span>
+            </label>
+            <label class="checkbox-label">
+              <input type="checkbox" id="peatones" />
+              <span>Peatones</span>
+            </label>
+            <label class="checkbox-label">
+              <input type="checkbox" id="emergencia" />
+              <span>Modo Emergencia</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Semáforo Visual -->
+        <div class="card">
+          <h2>Estado del Semáforo</h2>
+          <div class="semaforo-container">
+            <div class="semaforo">
+              <div class="luz rojo"></div>
+              <div class="luz amarillo"></div>
+              <div class="luz verde"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Resultado -->
+        <div class="card">
+          <h2>Resultado Lógico</h2>
+          <div class="resultado-estado">
+            <h3 id="estadoActual">ROJO</h3>
+          </div>
+          <div class="expresion-box">
+            <p><strong>Evaluación de fórmulas:</strong></p>
+            <p id="evaluacionFormulas"></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Análisis Teórico -->
+      <div class="card">
+        <h2>Análisis Combinatorio y Lógica Booleana</h2>
+        <p style="color: #333; margin-bottom: 15px">
+          <strong>Variables binarias:</strong> 3 (Vehículos, Peatones,
+          Emergencia)<br />
+          <strong>Total de combinaciones posibles:</strong> 2³ = 8
+        </p>
+
+        <!-- Fórmulas Lógicas -->
+        <div class="logica-box">
+          <h4>Fórmulas Lógicas:</h4>
+          <div class="formula">
+            <strong>Verde:</strong> Vehículos ∧ ¬Peatones ∧ ¬Emergencia<br />
+            <em>(Vehículos, sin peatones, sin emergencia)</em>
+          </div>
+          <div class="formula">
+            <strong>Amarillo:</strong> ¬Vehículos ∧ ¬Peatones ∧ ¬Emergencia<br />
+            <em>(Sin vehículos, sin peatones, sin emergencia)</em>
+          </div>
+          <div class="formula">
+            <strong>Rojo:</strong> Peatones ∨ Emergencia<br />
+            <em>(Peatones o modo emergencia - prioridad máxima)</em>
+          </div>
+        </div>
+
+        <!-- Tabla de verdad -->
+        <div class="tabla-verdad">
+          <h4 style="color: #667eea; margin: 20px 0 10px 0">
+            Tabla de Verdad Completa:
+          </h4>
+          <table>
+            <thead>
+              <tr>
+                <th>Vehículos</th>
+                <th>Peatones</th>
+                <th>Emergencia</th>
+                <th>Estado</th>
+                <th>Justificación</th>
+              </tr>
+            </thead>
+            <tbody id="tablaVerdad"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <!-- Scripts -->
+    <script src="src/main.js"></script>
+  </body>
+</html>
